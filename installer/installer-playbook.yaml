@@ -1,0 +1,51 @@
+---
+- name: Example self-contained installer
+  # no need to use become - we already assert you are running as root earlier on in the bash wrapper
+  hosts: chroot_targets
+  connection: chroot
+  tasks:
+    # You can do your asserts here - for example assuming you need wireguard already there, we can validate that
+    - name: Attempt to load an example kernel module
+      become: true
+      ansible.builtin.command:
+        cmd: "modprobe wireguard"
+      register: wireguard_module
+      failed_when: false
+      changed_when: false
+
+    - name: If that failed, raise an error
+      when: wireguard_module.rc != 0
+      ansible.builtin.fail:
+        msg: "Ensure you have met the wireguard kernel module dependency before running this installer!"
+
+    - name: Assert I have more than one thread
+      ansible.builtin.assert:
+        that:
+          - ansible_processor_vcpus > 1
+
+    # For example's sake, this is a simple package install.
+    # To see how I implement this for a full container platform, capable of then absorbing more nodes into the cluster from its management plane, see:
+    # https://github.com/juno-fx/K8s-Playbooks
+    - name: Check if /my-file exists
+      ansible.builtin.stat:
+        path: /my-file
+      register: my_file_check
+
+    - name: Do something interesting/install my custom software
+      when: my_file_check.stat.exists
+      ansible.builtin.package:
+        name: cowsay
+        state: present
+
+    - name: Copy packaged file to target location
+      ansible.builtin.copy:
+        src: /installer/packaged_files/example.txt
+        dest: /example.txt
+        mode: '0644'
+
+    - name: Copy example.com HTML to /tmp
+      ansible.builtin.copy:
+        src: /installer/packaged_files/example.html
+        dest: /tmp/example.html
+        mode: '0644'
+

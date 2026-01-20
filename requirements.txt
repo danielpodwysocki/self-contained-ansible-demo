@@ -1,0 +1,3 @@
+# The python packages your ansible modules depend on go here.
+
+# For example, if you use community.k8s, you need the python-kubernetes modules here

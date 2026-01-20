@@ -1,0 +1,6 @@
+# roles/requirements.yml is checked automatically by Ansible Tower/AWX (now AAP/Ansible Automation Platform)
+# see: https://docs.ansible.com/ansible-tower/latest/html/userguide/projects.html#ansible-galaxy-support
+# We do not use it here, but aligning such repos early to a standard helps - it lets you reuse it across EEs/etc.
+collections:
+  - community.general
+roles: []
