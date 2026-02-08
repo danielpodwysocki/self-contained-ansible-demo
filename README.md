@@ -1,12 +1,11 @@
 # self-contained-ansible-demo
 
 This demos a self-contained, zero-depedency, Ansible executable.
+You can find a talk explaining it in more depth here, starting at the 36th minute: https://www.youtube.com/live/cLT8tSGXCDc?si=U9LLpAALs976jbaz&t=2163
 
 It does NOT need an OCI runtime on the host - we only use OCI build specifications to enable reuse fof an Execution Environment.
 
 You can also "plug in" your existing execution environments, assuming you are an AWX/AAP user.
-
-It is a basis for an upcoming talk. The talk with much more details will be linked here... once it happens :)
 
 
 # Tools you need to work with this repo
